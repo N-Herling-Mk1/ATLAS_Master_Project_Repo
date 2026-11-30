@@ -1640,12 +1640,12 @@ window.DECK_PROJECTS = [
   "order": 3,
   "name": "LATHE",
   "expansion": "Latent Activation Topology of Hidden Embeddings",
-  "status": "planning",
+  "status": "paused",
   "accent": "#22e3ff",
   "accent2": "#ff8a2a",
   "code": "internal",
   "site": "https://n-herling-mk1.github.io/ATLAS_LATHE_explorer/",
-  "revised": "2026-11-23",
+  "revised": "2026-11-30",
   "intro": {
    "problem": "The hidden layers of the classifiers used in long-lived-particle searches are rarely examined, and we do not yet know whether visualizing them is merely striking or genuinely useful, for instance as an n-dimensional heat map showing where in latent space background closure succeeds and fails.",
    "value": "If it is useful, latent maps could diagnose failures, separate training objectives that score alike, guide architecture choices in TRUSS, and tie what a network learned back to physical inputs, as related work has begun to do for jet taggers [@khot2023][@komiske2020].",
@@ -1734,6 +1734,16 @@ window.DECK_PROJECTS = [
     "state": "done"
    },
    {
+    "date": "2026-11-30",
+    "label": "Closure noise floor measured: how much of the seed-to-seed spread in each closure metric is a property of the model rather than event noise; recorded in the private repo",
+    "state": "done"
+   },
+   {
+    "date": "2026-11-30",
+    "label": "Predictive line closed: landscape fingerprints are not pursued as a predictor of closure or as an input to TRUSS; LATHE kept as a descriptive tool",
+    "state": "done"
+   },
+   {
     "label": "Carve out the held-out probe set and add a training dump hook",
     "state": "next"
    },
@@ -1750,11 +1760,7 @@ window.DECK_PROJECTS = [
     "state": "next"
    },
    {
-    "label": "Fingerprints along training: only if a written reason first says what early shape could add that final shape does not",
-    "state": "next"
-   },
-   {
-    "label": "Kill test for the latent maps: do map coordinates predict held-out closure?",
+    "label": "Kill test for the latent maps, only if the maps are built",
     "state": "next"
    },
    {
@@ -2061,7 +2067,7 @@ window.DECK_PROJECTS = [
     "why": "Order-free set models without attention; the shape of the uniform-attention control"
    }
   ],
-  "tagline": "Exploratory: is the latent space worth looking at?",
+  "tagline": "Paused: predictive line closed; kept as a descriptive tool",
   "components": [
    {
     "name": "First attempts",
@@ -2186,8 +2192,14 @@ window.DECK_PROJECTS = [
    {
     "name": "Kill test",
     "subtitle": "Pre-registered exit",
-    "state": "active",
-    "summary": "Before anything is built into a tool, test whether map- or landscape-derived quantities predict closure on held-out models better than the training settings and training length alone. The landscape arm has been run once, as pre-registered, and is recorded in the private repo. The latent-map arm waits on the first maps. If neither earns its keep, the project stops with both results written down.",
+    "state": "done",
+    "summary": "Before anything is built into a tool, test whether map- or landscape-derived quantities predict closure on held-out models better than the training settings and training length alone. The landscape arm was run once, as pre-registered, and is recorded in the private repo; a follow-up measured how much of the seed-to-seed spread in closure is a property of the model at all. The predictive line is closed. The latent-map arm runs only if the maps are ever built.",
+    "items": [
+     {
+      "label": "Label reliability first",
+      "detail": "Any future predictive test first measures, by split-half reliability, how much of its target's seed-to-seed spread is a property of the model, and sets its pass bar from that ceiling"
+     }
+    ],
     "slug": "kill-test"
    }
   ],
