@@ -682,6 +682,12 @@
     $("sp-figure").hidden = !(fig && fig.markup);
     $("sp-svg").innerHTML = fig && fig.markup ? fig.markup : "";      // built from a checked file by build_deck.py
     $("sp-cap").textContent = (fig && fig.caption) || "";
+    if (fig && fig.href) {
+      const a = el("a", "sp-full", "OPEN FULL SIZE ↗");
+      a.href = fig.href; a.target = "_blank"; a.rel = "noopener";
+      a.title = "The figure on its own, at full width (opens in a new tab)";
+      $("sp-cap").append(" ", a);
+    }
 
     const secs = pg.sections || [];
     $("sp-sections").replaceChildren(...secs.flatMap((sec, j) => {
@@ -721,7 +727,7 @@
 
     buildMap([
       { id: "subpage", label: (c.codename || c.name).toUpperCase() },
-      fig && fig.markup && { id: "sp-figure", label: "VET FLOW" },
+      fig && fig.markup && { id: "sp-figure", label: (fig.label || "FLOW").toUpperCase() },
       secs.length && { id: "sp-sec-0", label: "DETAIL", n: secs.length,
         sub: secs.map((sec, j) => ({ id: `sp-sec-${j}`, label: sec.heading.toUpperCase() })) },
       outs.length && { id: "sp-sec-outputs", label: "OUTPUTS", n: outs.length },

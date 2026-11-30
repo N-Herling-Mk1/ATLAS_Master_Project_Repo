@@ -127,6 +127,7 @@
         "lede": "Every input column measures either the barrel, the endcap, or neither. SEAM decides which one, using three sources that do not depend on each other, and keeps the answer as two lists: one for the barrel and one for the endcap. A candidate set for one region may not take a column from the other region's list unless that use is recorded as a choice. Each version of the lists is logged, so any later model can be traced back to the lists it was given.",
         "figure": {
           "svg": "seam_flow.svg",
+          "label": "Vet flow",
           "caption": "Vet flow. Each column gets a vote from up to three sources. When they agree it is assigned; when they disagree it goes to hand review, and the resolution becomes a reference entry for the next run."
         },
         "sections": [

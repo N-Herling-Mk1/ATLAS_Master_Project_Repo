@@ -9,7 +9,7 @@
   "code": "public",
   "private_repo": "https://github.com/N-Herling-Mk1/ATLAS_project_private_SigBG",
   "site": "https://n-herling-mk1.github.io/ATLAS_SIGBG_Explorer/#/home",
-  "revised": "2026-11-24",
+  "revised": "2026-11-25",
   "tagline": "Which inputs separate signal from background, and which only appear to",
   "intro": {
     "problem": "The networks are only as good as their inputs, yet each input list was chosen before the current signal and background files existed. Some variables separate the samples because of physics; others separate them only because of how each sample was selected, and a ranking cannot tell the two apart on its own.",
@@ -24,10 +24,182 @@
   ],
   "components": [
     {
+      "name": "Pipeline flow",
+      "subtitle": "Overview · where every stage stands",
+      "synopsis": "One chart of the SIG/BG pipeline from input files to the score table, coloured by what has run.",
+      "state": "active",
+      "slug": "flow",
+      "summary": "One chart of the SIG/BG pipeline, from the input files to the score table: the pre-flight, the flags that inform and never filter, the one filter (columns excluded explicitly by name), the region and event splits, the scoring lanes with a maximum-entropy branch, and the comparison of scores without blending. The chart is redrawn as stages move from planned to done.",
+      "page": {
+        "lede": "The SIG/BG pipeline on one chart: how the input files are checked by the pre-flight, which conditions are flagged and the one explicit filter, where the region and event splits fall, the scoring lanes and the maximum-entropy branch beside them, and how the scores are compared without being blended before they reach the score table. Colour marks the three score families (KS blue, Asimov pink, maximum entropy violet) against every other stage in grey; each box's tag gives its status, and planned stages have dashed borders. Each stage is described below in the order it runs.",
+        "figure": {
+          "svg": "scoring_flow.svg",
+          "label": "Chart",
+          "caption": "Pipeline flow. Inputs are checked by the pre-flight; every data condition becomes a flag, and only columns excluded by name leave. Events are divided by the event split, and everything from the scoring lanes down uses the selection half only. The maximum-entropy branch scores the same features on smooth densities instead of bins. Every flag rides along to the score table."
+        },
+        "sections": [
+          {
+            "heading": "Stages",
+            "items": [
+              {
+                "label": "Inputs",
+                "detail": "Signal and background files for every mass point, with barrel-vertex and endcap-vertex events kept apart from the start."
+              },
+              {
+                "label": "Pre-flight",
+                "detail": "Run first on every reprocessing: events and features per file and in total, barrel and endcap apart, cross-checked against the known region lists, the network feature lists and the previous run's pools. It reports and never drops; a broken input stops the run."
+              },
+              {
+                "label": "Flags",
+                "detail": "Missing from a file, non-numeric, constant, duplicate, the selection test and the region audit are all flags. They travel with each feature into every ranking and into the score table; none of them removes a feature."
+              },
+              {
+                "label": "Explicit exclusions",
+                "detail": "The only filter: columns listed by name, in the editable exclusion file or in the stated hard-exclude list (labels, weights, network scores, region flags). Every other column stays."
+              },
+              {
+                "label": "Region split",
+                "detail": "Barrel, endcap and both, by the known region lists, so a candidate set for one region never takes a column that measures the other."
+              },
+              {
+                "label": "Event split",
+                "detail": "Each event goes to one half by a hash of its event identifiers, under a fixed rule. The selection half is scored; the held-out half is set aside and never seen by any score."
+              },
+              {
+                "label": "Scoring lanes",
+                "detail": "KS distance against its critical value [@smirnov1948] and the redundancy blocks and surrogate-scored candidate sets [@spearman1904][@friedman2001] have run on all events and are rerun on the selection half. Binned Asimov on background-quantile bins, with the $\\chi^2$ shape divergence beside it, against a permutation floor is next [@cowan2011][@phipson2010]."
+              },
+              {
+                "label": "Maximum-entropy branch",
+                "detail": "Smooth per-feature [[maxent|maximum-entropy]] densities for signal and background, per region and mass point, imported and cross-fitted on two folds [@jaynes1957]. From them: an unbinned Asimov $Z_A$ that stays stable where bins run empty, and the Kullback–Leibler divergence $D_{\\mathrm{KL}}(p_s\\|p_b)=\\mathbb{E}_s[\\ln(p_s/p_b)]$, the expected log-likelihood ratio per signal event [@kullback1951]. Checks: a tail-fraction column, a shape-fit flag that informs only, and a permutation floor (shuffle, refit, rescore)."
+              },
+              {
+                "label": "Compare, never blend",
+                "detail": "A Pareto front over KS and Asimov, a map of where their rankings disagree, and Kendall's $\\tau$ per region [@kendall1938]. Where binned and unbinned Asimov disagree, the feature is flagged as sensitive to its binning or its tails; the maximum-entropy scores are read beside the others, never blended into them."
+              },
+              {
+                "label": "Score table",
+                "detail": "One row per feature with every score, its redundancy block, every flag it carries and any exclusion reason. It orders candidates and never gates a feature."
+              }
+            ]
+          },
+          {
+            "heading": "Reading the chart",
+            "items": [
+              {
+                "label": "Blue",
+                "detail": "KS family: the KS distance lane and its line into the comparison"
+              },
+              {
+                "label": "Pink",
+                "detail": "Asimov family: binned Asimov and the binned-against-unbinned flag"
+              },
+              {
+                "label": "Violet",
+                "detail": "Maximum-entropy family: the densities, unbinned Asimov, KL divergence and their checks"
+              },
+              {
+                "label": "Grey",
+                "detail": "Every other stage: inputs, pre-flight, flags, exclusions, splits, redundancy, comparison, score table, companion site"
+              },
+              {
+                "label": "Tags",
+                "detail": "DONE has run; NEXT is designed and being written; PLANNED (dashed border) is designed, nothing written yet"
+              }
+            ]
+          },
+          {
+            "heading": "Two rules at every stage",
+            "text": "Nothing is filtered unless it is excluded explicitly by name; every check is a flag and every score informs or orders. And no score is ever computed on the held-out half, so it stays an honest test of the scores."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Pre-flight",
+      "subtitle": "File salients and a region cross-check, before every reprocessing",
+      "synopsis": "Lists every file's events and features, barrel and endcap apart, and checks them against the known region lists.",
+      "state": "next",
+      "slug": "preflight",
+      "summary": "Run first whenever the inputs are reprocessed. It lists, per file and in total, the events with their barrel and endcap split and every feature, then checks each feature against SEAM's known barrel and endcap lists, the network feature lists, the previous run's candidate pools and the previous pre-flight. It reports and never removes a feature.",
+      "page": {
+        "lede": "A reprocessing can lose a column without notice, or move a region-specific column into the other region's category, and nothing downstream would catch it: every later score would be computed on the wrong inputs. The pre-flight runs before anything else, lists what each file holds, keeps barrel and endcap apart throughout, and cross-checks every feature against lists that were settled earlier. It is read-only, and its page stays in the private repository because it carries event counts.",
+        "sections": [
+          {
+            "heading": "What it lists",
+            "items": [
+              {
+                "label": "In total",
+                "detail": "All files together, then background and signal apart: events, how many are barrel, endcap, both or neither by the region flags, the summed event weight per region, and how many columns appear in any file and in every file."
+              },
+              {
+                "label": "Per file",
+                "detail": "Size and content hash, events and their region split, the weight column with its effective sample size per region, the column count, the region flags present, and which known-list features or other files' columns it lacks."
+              },
+              {
+                "label": "Every feature",
+                "detail": "In total or for one file: its region by the known lists and by the naming rule, the files that hold it, and the fraction of barrel events and of endcap events in which it holds a valid, and a non-zero, value. A barrel feature should be valid in barrel events and largely empty in endcap events, and the other way round."
+              }
+            ]
+          },
+          {
+            "heading": "Cross-checks",
+            "items": [
+              {
+                "label": "Lost",
+                "detail": "A feature on a known list is missing from one or more files, or a network-list entry no longer resolves to a column in every file."
+              },
+              {
+                "label": "Wrong side",
+                "detail": "A feature listed for one region whose name, or whose activity in the data, points to the other region. The data vote follows SEAM's empirical rule: background and signal must agree."
+              },
+              {
+                "label": "Dead in its region",
+                "detail": "A listed feature with no valid value in any event of its own region."
+              },
+              {
+                "label": "Wrong pool",
+                "detail": "An entry of a previous run's barrel or endcap candidate pool that belongs to the other region by the known lists or by its name."
+              },
+              {
+                "label": "Unlisted",
+                "detail": "A column on neither region list that its name or its data marks as regional."
+              },
+              {
+                "label": "Against the previous run",
+                "detail": "Columns gone or new in each file, events changed, files changed by content hash."
+              }
+            ]
+          },
+          {
+            "heading": "Severity",
+            "items": [
+              {
+                "label": "Fail",
+                "detail": "The inputs are broken: an expected file missing or unreadable, no rows, or a region flag missing. The run stops."
+              },
+              {
+                "label": "High",
+                "detail": "A known-list feature is lost, dead in its region or on the wrong side somewhere. Read before scoring."
+              },
+              {
+                "label": "Warn and info",
+                "detail": "Worth a look, or for the record."
+              }
+            ]
+          },
+          {
+            "heading": "The rule it keeps",
+            "text": "The pre-flight never drops, renames or edits a feature. Nothing is filtered unless it is excluded explicitly by name; a failed pre-flight stops the run because the inputs are broken, and says nothing about any feature's worth."
+          }
+        ]
+      }
+    },
+    {
       "name": "Data health and inventory",
       "subtitle": "Block 00 · informational unit tests",
       "state": "done",
-      "summary": "Every column in every input file is inventoried, duplicates are collapsed, exclusions are reported line by line, and the region split is audited. Data-health checks report pass or fail and never remove a feature; only the column rules (missing from a file, non-numeric, constant, duplicate, hard-excluded) drop one.",
+      "summary": "Every column in every input file is inventoried, duplicates are reported, exclusions are reported line by line, and the region split is audited. Every data-health check is a flag: missing from a file, non-numeric, constant, duplicate, the selection test and the region audit inform and never remove a feature. Only columns excluded explicitly by name leave the pool.",
       "items": [
         {
           "label": "Selection",
@@ -179,7 +351,7 @@
               },
               {
                 "label": "Order, never gate",
-                "detail": "Scores order GAMBIT's moves; only the column rules ever remove a feature"
+                "detail": "Scores order GAMBIT's moves; nothing is removed unless it is excluded explicitly by name"
               },
               {
                 "label": "Record",
@@ -347,8 +519,22 @@
       "state": "done"
     },
     {
+      "date": "2026-11-25",
+      "label": "Pipeline flow chart added",
+      "state": "done"
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Pre-flight written: per-file and total salients, barrel and endcap apart, cross-checked against the known region lists",
+      "state": "done"
+    },
+    {
       "label": "Barrel–endcap feature separation carried into the barrel program's pretraining design",
       "state": "active"
+    },
+    {
+      "label": "Pre-flight on the reprocessed files, before any scoring",
+      "state": "next"
     },
     {
       "label": "Score table for GAMBIT's closure-blind design, computed on the selection half of the shared split",

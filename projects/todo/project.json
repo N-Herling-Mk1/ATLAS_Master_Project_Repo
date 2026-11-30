@@ -9,5 +9,6 @@
   "accent2": "#22c8ff",
   "code": "internal",
   "revised": "2026-11-23",
-  "tagline": "Plain list of what is next, tagged by project"
+  "tagline": "Plain list of what is next, tagged by project",
+  "logo_margin": 0.15
 }

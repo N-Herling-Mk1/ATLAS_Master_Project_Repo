@@ -718,3 +718,7 @@ body.sub-mode .rogues { display: none; }
 .bd-item.bd-done .bd-text { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
 .bd-item.bd-done { opacity: .75; }
 @media (max-width: 600px) { .bd-item { grid-template-columns: 1fr; gap: 4px; } .bd-filter { margin-left: 0; } }
+
+/* sub-page figure: link to the svg at full size */
+.sp-full { margin-left: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--a); text-decoration: none; white-space: nowrap; }
+.sp-full:hover, .sp-full:focus-visible { text-decoration: underline; outline: none; }

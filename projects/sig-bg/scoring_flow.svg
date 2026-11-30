@@ -1,0 +1,204 @@
+<svg viewBox="0 0 1100 1290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SIG/BG pipeline flow: input files, pre-flight, flags that never filter, explicit exclusions, region split, event split, redundancy, KS and binned Asimov lanes, a maximum-entropy branch with unbinned Asimov, KL divergence and its checks, comparison without blending, score table and companion site" class="sgf">
+  <defs>
+    <marker id="m38bdf8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
+    <marker id="m8a93a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a3"/></marker>
+    <marker id="mb18cff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b18cff"/></marker>
+    <marker id="mff4fb3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff4fb3"/></marker>
+    <marker id="mffc83a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffc83a"/></marker>
+  </defs>
+  <style>
+    .sgf { font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 12px; }
+    .sgf .bx { stroke-width: 1.6; }
+    .sgf .hd { fill: #e6e9ee; font-size: 13.5px; font-family: Orbitron, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 1px; }
+    .sgf .tx { fill: #a3abb8; font-size: 12px; }
+    .sgf .lb { font-size: 11.5px; }
+    .sgf .lg { fill: #a3abb8; font-size: 11.5px; letter-spacing: 1px; }
+    .sgf .ch { font-size: 10.5px; letter-spacing: 1px; }
+    .sgf .ln { stroke-width: 1.4; fill: none; }
+  </style>
+    <text class="lg" x="40" y="25" style="fill:#e6e9ee">SCORE FAMILY</text>
+  <rect x="150" y="14" width="26" height="14" rx="2" style="fill:rgba(56,189,248,0.08);stroke:#38bdf8;stroke-width:1.6"/>
+  <text class="lg" x="184" y="25" style="fill:#38bdf8">KS</text>
+  <rect x="228" y="14" width="26" height="14" rx="2" style="fill:rgba(255,79,179,0.08);stroke:#ff4fb3;stroke-width:1.6"/>
+  <text class="lg" x="262" y="25" style="fill:#ff4fb3">ASIMOV</text>
+  <rect x="342" y="14" width="26" height="14" rx="2" style="fill:rgba(177,140,255,0.09);stroke:#b18cff;stroke-width:1.6"/>
+  <text class="lg" x="376" y="25" style="fill:#b18cff">MAXENT</text>
+  <rect x="456" y="14" width="26" height="14" rx="2" style="fill:#0b0f14;stroke:#6f7a89;stroke-width:1.6"/>
+  <text class="lg" x="490" y="25" style="fill:#a3abb8">OTHER STAGES</text>
+  <text class="lg" x="760" y="25" style="fill:#e6e9ee">STATUS</text>
+  <rect x="822" y="13" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="842.4" y="25.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <rect x="872.8" y="13" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="893.1999999999999" y="25.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <rect x="923.5999999999999" y="13" width="62.4" height="17" rx="2" style="fill:none;stroke:#9aa3b0;stroke-width:1" stroke-dasharray="3 2"/>
+  <text class="ch" x="954.8" y="25.5" text-anchor="middle" style="fill:#9aa3b0">PLANNED</text>
+  <text class="lb" x="1060" y="44" text-anchor="end" style="fill:#8a93a3">planned = dashed border</text>
+  <rect x="380" y="50" width="340" height="64" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="380" y="50" width="340" height="64" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="72" text-anchor="middle">INPUT FILES</text>
+  <text class="tx" x="550.0" y="92" text-anchor="middle">signal and background, every mass point,</text>
+  <text class="tx" x="550.0" y="109" text-anchor="middle">barrel- and endcap-vertex events</text>
+  <rect x="673.2" y="57" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="693.6" y="69.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <path class="ln" d="M550 114 V146" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="290" y="148" width="520" height="84" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="290" y="148" width="520" height="84" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="170" text-anchor="middle">PRE-FLIGHT</text>
+  <text class="tx" x="550.0" y="190" text-anchor="middle">per file and in total: events, barrel / endcap split, features</text>
+  <text class="tx" x="550.0" y="207" text-anchor="middle">vs the known region lists, the NN list and last run's pools</text>
+  <text class="tx" x="550.0" y="224" text-anchor="middle">run first on every reprocessing · reports, never drops</text>
+  <rect x="763.2" y="155" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="783.6" y="167.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <path class="ln" d="M550 232 V266" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <path class="ln" d="M550 248 H185 V266" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="40" y="268" width="290" height="112" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="40" y="268" width="290" height="112" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="54" y="290">FLAGS</text>
+  <text class="tx" x="54" y="310">missing in a file · non-numeric</text>
+  <text class="tx" x="54" y="327">constant · duplicate</text>
+  <text class="tx" x="54" y="344">selection test · region audit</text>
+  <text class="tx" x="54" y="361">inform only, never filter</text>
+  <rect x="283.2" y="275" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="303.59999999999997" y="287.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <rect x="360" y="268" width="380" height="98" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="360" y="268" width="380" height="98" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="290" text-anchor="middle">EXPLICIT EXCLUSIONS</text>
+  <text class="tx" x="550.0" y="310" text-anchor="middle">the only filter: columns listed by name</text>
+  <text class="tx" x="550.0" y="327" text-anchor="middle">editable exclusion list · stated hard-excludes</text>
+  <text class="tx" x="550.0" y="344" text-anchor="middle">labels, weights, network scores, region flags</text>
+  <rect x="693.2" y="275" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="713.6" y="287.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <path class="ln" d="M550 366 V402" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <text class="lb" x="560" y="390" text-anchor="start" style="fill:#8a93a3">every other column stays</text>
+  <rect x="380" y="404" width="340" height="64" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="380" y="404" width="340" height="64" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="426" text-anchor="middle">REGION SPLIT</text>
+  <text class="tx" x="550.0" y="446" text-anchor="middle">barrel · endcap · both, by the region lists</text>
+  <rect x="673.2" y="411" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="693.6" y="423.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <path class="ln" d="M550 468 V498" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="380" y="500" width="340" height="64" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="380" y="500" width="340" height="64" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="522" text-anchor="middle">EVENT SPLIT</text>
+  <text class="tx" x="550.0" y="542" text-anchor="middle">hash of event identifiers, fixed rule</text>
+  <rect x="673.2" y="507" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="693.6" y="519.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <path class="ln" d="M380 532 H262" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="40" y="504" width="220" height="56" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="40" y="504" width="220" height="56" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="54" y="526">HELD-OUT HALF</text>
+  <text class="tx" x="54" y="546">set aside, never scored</text>
+  <rect x="213.2" y="511" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="233.6" y="523.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <path class="ln" d="M550 564 V594" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="360" y="596" width="380" height="44" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="360" y="596" width="380" height="44" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="550.0" y="618" text-anchor="middle">SELECTION HALF</text>
+  <rect x="693.2" y="603" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="713.6" y="615.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <text class="tx" x="550" y="632" text-anchor="middle">everything below is computed on this half</text>
+  <path class="ln" d="M550 640 V660" style="stroke:#8a93a3"/>
+  <path class="ln" d="M150 660 H914" style="stroke:#8a93a3"/>
+  <text class="lb" x="40" y="652" text-anchor="start" style="fill:#8a93a3">every score: per feature × region × mass point</text>
+  <path class="ln" d="M150 660 V678" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <path class="ln" d="M382 660 V678" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <path class="ln" d="M619 660 V678" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <path class="ln" d="M914 660 V668" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="40" y="680" width="220" height="132" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="40" y="680" width="220" height="132" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="54" y="702">REDUNDANCY</text>
+  <text class="tx" x="54" y="722">Spearman blocks on</text>
+  <text class="tx" x="54" y="739">background; candidate</text>
+  <text class="tx" x="54" y="756">sets scored by a boosted</text>
+  <text class="tx" x="54" y="773">surrogate; dCor</text>
+  <rect x="213.2" y="687" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="233.6" y="699.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <rect x="272" y="680" width="220" height="132" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="272" y="680" width="220" height="132" rx="3" style="stroke:#38bdf8;fill:rgba(56,189,248,0.08)"/>
+  <text class="hd" x="286" y="702" style="fill:#38bdf8">KS DISTANCE</text>
+  <text class="tx" x="286" y="722">sup |F<tspan baseline-shift='sub' font-size='9'>s</tspan> − F<tspan baseline-shift='sub' font-size='9'>b</tspan>|, bulk shape</text>
+  <text class="tx" x="286" y="739">vs the KS critical value</text>
+  <text class="tx" x="286" y="756">done on all events;</text>
+  <text class="tx" x="286" y="773">rerun on selection half</text>
+  <rect x="445.2" y="687" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="465.59999999999997" y="699.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <rect x="504" y="680" width="230" height="132" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="504" y="680" width="230" height="132" rx="3" style="stroke:#ff4fb3;fill:rgba(255,79,179,0.08)"/>
+  <text class="hd" x="518" y="702" style="fill:#ff4fb3">BINNED ASIMOV</text>
+  <text class="tx" x="518" y="722">Z<tspan baseline-shift="sub" font-size="9">A</tspan> on background-</text>
+  <text class="tx" x="518" y="739">quantile bins · χ² shape</text>
+  <text class="tx" x="518" y="756">MC-stat uncertainty</text>
+  <text class="tx" x="518" y="773">vs a permutation floor</text>
+  <rect x="687.2" y="687" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="707.6" y="699.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <rect x="760" y="670" width="308" height="356" rx="4" style="fill:rgba(177,140,255,0.04);stroke:#b18cff;stroke-width:1;stroke-dasharray:2 3"/>
+  <text class="hd" x="914" y="690" text-anchor="middle" style="font-size:12px;fill:#b18cff">MAXENT BRANCH</text>
+  <rect x="772" y="698" width="284" height="92" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="772" y="698" width="284" height="92" rx="3" style="stroke:#b18cff;fill:rgba(177,140,255,0.09)" stroke-dasharray="6 4"/>
+  <text class="hd" x="786" y="720" style="fill:#b18cff">MAXENT DENSITIES</text>
+  <text class="tx" x="786" y="740">signal and background envelopes</text>
+  <text class="tx" x="786" y="757">per feature, region, mass point</text>
+  <text class="tx" x="786" y="774">imported · cross-fitted, two folds</text>
+  <rect x="987.6" y="705" width="62.4" height="17" rx="2" style="fill:none;stroke:#9aa3b0;stroke-width:1"/>
+  <text class="ch" x="1018.8000000000001" y="717.5" text-anchor="middle" style="fill:#9aa3b0">PLANNED</text>
+  <path class="ln" d="M841 790 V814" style="stroke:#b18cff" marker-end="url(#mb18cff)"/>
+  <path class="ln" d="M987 790 V814" style="stroke:#b18cff" marker-end="url(#mb18cff)"/>
+  <rect x="772" y="816" width="138" height="84" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="772" y="816" width="138" height="84" rx="3" style="stroke:#b18cff;fill:rgba(177,140,255,0.09)" stroke-dasharray="6 4"/>
+  <text class="hd" x="786" y="838" style="fill:#b18cff">UNBINNED</text>
+  <text class="tx" x="786" y="858">Asimov Z<tspan baseline-shift="sub" font-size="9">A</tspan> on</text>
+  <text class="tx" x="786" y="875">the densities,</text>
+  <text class="tx" x="786" y="892">no bins</text>
+  <rect x="918" y="816" width="138" height="84" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="918" y="816" width="138" height="84" rx="3" style="stroke:#b18cff;fill:rgba(177,140,255,0.09)" stroke-dasharray="6 4"/>
+  <text class="hd" x="932" y="838" style="fill:#b18cff">KL</text>
+  <text class="tx" x="932" y="858">D<tspan baseline-shift="sub" font-size="9">KL</tspan> = E<tspan baseline-shift="sub" font-size="9">s</tspan>[LLR]</text>
+  <text class="tx" x="932" y="875">expected LLR</text>
+  <text class="tx" x="932" y="892">per signal event</text>
+  <path class="ln" d="M841 900 V912 H987 V900" style="stroke:#b18cff"/>
+  <path class="ln" d="M914 912 V920" style="stroke:#b18cff" marker-end="url(#mb18cff)"/>
+  <rect x="772" y="922" width="284" height="92" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="772" y="922" width="284" height="92" rx="3" style="stroke:#b18cff;fill:rgba(177,140,255,0.09)" stroke-dasharray="6 4"/>
+  <text class="hd" x="786" y="944" style="fill:#b18cff">MAXENT CHECKS</text>
+  <text class="tx" x="786" y="964">tail-fraction column</text>
+  <text class="tx" x="786" y="981">shape-fit flag (informs only)</text>
+  <text class="tx" x="786" y="998">permutation floor: shuffle, refit</text>
+  <rect x="987.6" y="929" width="62.4" height="17" rx="2" style="fill:none;stroke:#9aa3b0;stroke-width:1"/>
+  <text class="ch" x="1018.8000000000001" y="941.5" text-anchor="middle" style="fill:#9aa3b0">PLANNED</text>
+  <path class="ln" d="M619 812 V838" style="stroke:#ff4fb3" marker-end="url(#mff4fb3)"/>
+  <rect x="504" y="840" width="230" height="56" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="504" y="840" width="230" height="56" rx="3" style="stroke:#ff4fb3;fill:rgba(255,79,179,0.08)" stroke-dasharray="6 4"/>
+  <text class="hd" x="619.0" y="862" text-anchor="middle" style="fill:#ff4fb3">BINNED vs UNBINNED</text>
+  <text class="tx" x="619" y="884" text-anchor="middle">disagreement → flag</text>
+  <path class="ln" d="M772 868 H736" style="stroke:#b18cff" stroke-dasharray="6 4" marker-end="url(#mb18cff)"/>
+  <path class="ln" d="M382 812 V1038" style="stroke:#38bdf8" marker-end="url(#m38bdf8)"/>
+  <path class="ln" d="M619 896 V1038" style="stroke:#ff4fb3" marker-end="url(#mff4fb3)"/>
+  <path class="ln" d="M914 1026 V1080 H736" style="stroke:#b18cff" stroke-dasharray="6 4" marker-end="url(#mb18cff)"/>
+  <rect x="272" y="1040" width="462" height="80" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="272" y="1040" width="462" height="80" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="286" y="1062">COMPARE, NEVER BLEND</text>
+  <text class="tx" x="286" y="1082">Pareto front over (KS, Z<tspan baseline-shift="sub" font-size="9">A</tspan>) · disagreement map · Kendall τ</text>
+  <text class="tx" x="286" y="1099">high Z<tspan baseline-shift="sub" font-size="9">A</tspan> with low KS: low-background tail → by hand</text>
+  <rect x="687.2" y="1047" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="707.6" y="1059.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <path class="ln" d="M503 1120 V1158" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <path class="ln" d="M220 812 V1146 H440 V1158" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <text class="lb" x="232" y="1140" text-anchor="start" style="fill:#8a93a3">blocks + sets</text>
+  <rect x="380" y="1160" width="360" height="72" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="380" y="1160" width="360" height="72" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="394" y="1182">SCORE TABLE</text>
+  <text class="tx" x="394" y="1202">per feature: every score, block, flags,</text>
+  <text class="tx" x="394" y="1219">exclusion reason · orders, never gates</text>
+  <rect x="693.2" y="1167" width="40.8" height="17" rx="2" style="fill:none;stroke:#ffc83a;stroke-width:1"/>
+  <text class="ch" x="713.6" y="1179.5" text-anchor="middle" style="fill:#ffc83a">NEXT</text>
+  <path class="ln" d="M110 812 V1158" style="stroke:#8a93a3" marker-end="url(#m8a93a3)"/>
+  <rect x="40" y="1160" width="220" height="72" rx="3" style="fill:#0b0f14"/>
+  <rect class="bx" x="40" y="1160" width="220" height="72" rx="3" style="stroke:#6f7a89;fill:#0b0f14"/>
+  <text class="hd" x="54" y="1182">COMPANION SITE</text>
+  <text class="tx" x="54" y="1202">every plot, run and script</text>
+  <text class="tx" x="54" y="1219">version, downloadable</text>
+  <rect x="213.2" y="1167" width="40.8" height="17" rx="2" style="fill:none;stroke:#2fe08a;stroke-width:1"/>
+  <text class="ch" x="233.6" y="1179.5" text-anchor="middle" style="fill:#2fe08a">DONE</text>
+  <path class="ln" d="M40 324 H22 V1262 H600 V1234" style="stroke:#ffc83a" stroke-dasharray="7 5" marker-end="url(#mffc83a)"/>
+  <text class="lb" x="300" y="1256" text-anchor="middle" style="fill:#ffc83a">every flag rides along to the score table</text>
+</svg>

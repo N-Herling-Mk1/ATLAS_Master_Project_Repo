@@ -7,6 +7,8 @@ Each project lives in projects/<id>/ :
     source.png     original logo (any size; black background)   <- you edit
     project.json   content                                       <- you edit
                    sub_label  optional: word used for this project's sub-projects (e.g. "CHAPTER"); default SUB-PROJECT
+                   logo_margin optional: clear margin around the logo as a fraction of the canvas (default 0.07);
+                              raise it for a wide wordmark so the gallery tile's status pips do not cover it
                    kind       optional: "project" (default) or "todo" -- a tile whose page is the to-do list;
                               it needs only id, name, expansion, status, accent and source.png
                    components[] = programs / sub-projects; optional per component:
@@ -14,7 +16,7 @@ Each project lives in projects/<id>/ :
                      synopsis  one line for the sub-project strip under the intro
                      slug      anchor override; default is the codename (or name) -> #<id>/<slug>
                      page      optional sub-page, shown at #<id>/<slug> in place of the project body:
-                               lede (required), figure {svg, caption} (svg file in projects/<id>/),
+                               lede (required), figure {svg, caption, label} (svg file in projects/<id>/; label names it in the page map),
                                sections [{heading, text, items[{label, detail}]}], outputs [{label, detail}],
                                repo_path (folder inside the private repo), timeline [], open [],
                                downloads [{label, path, detail}] (paths inside repo_path; links to the private repo)
@@ -122,6 +124,14 @@ def load_projects() -> list[dict]:
 KINDS = {"project", "todo"}     # kind "todo": a gallery tile whose page is the to-do list (todo/todo.json)
 
 
+def margin_check(p: dict) -> list[str]:
+    m = p.get("logo_margin")
+    if m is None:
+        return []
+    ok = isinstance(m, (int, float)) and not isinstance(m, bool) and 0 <= m <= 0.35
+    return [] if ok else [f"{p.get('id', '?')}: logo_margin must be a number from 0 to 0.35 (default {MARGIN})"]
+
+
 def validate_todo_tile(p: dict) -> tuple[list[str], list[str]]:
     """The #TO_DO tile has a logo and a header but no project content; its body comes from todo/todo.json."""
     errs = []
@@ -135,6 +145,7 @@ def validate_todo_tile(p: dict) -> tuple[list[str], list[str]]:
         errs.append(f"{pid}: status must be one of {sorted(STATUSES)}")
     if not (p["_dir"] / "source.png").exists():
         errs.append(f"{pid}: projects/{pid}/source.png missing")
+    errs += margin_check(p)
     for k in ("intro", "questions", "components", "timeline", "literature", "open", "results", "links"):
         if k in p:
             errs.append(f"{pid}: a to-do tile takes no '{k}'; edit todo/todo.json instead")
@@ -188,6 +199,7 @@ def validate(p: dict) -> tuple[list[str], list[str]]:
     for i, s in enumerate(q, 1):
         if not s.strip().endswith("?"):
             warns.append(f"{pid}: question {i} does not end with '?'")
+    errs += margin_check(p)
     if not (p["_dir"] / "source.png").exists():
         errs.append(f"{pid}: projects/{pid}/source.png missing")
 
@@ -607,13 +619,13 @@ def revise(target: str) -> int:
     return 0
 
 
-def normalize(src: Path, size: tuple[int, int]) -> Image.Image:
+def normalize(src: Path, size: tuple[int, int], margin: float = MARGIN) -> Image.Image:
     im = Image.open(src).convert("RGB")
     luma = im.convert("L").point(lambda v: 255 if v > LUMA_FLOOR else 0)
     box = luma.getbbox() or (0, 0, *im.size)
     art = im.crop(box)
     W, H = size
-    avail_w, avail_h = W * (1 - 2 * MARGIN), H * (1 - 2 * MARGIN)
+    avail_w, avail_h = W * (1 - 2 * margin), H * (1 - 2 * margin)
     s = min(avail_w / art.width, avail_h / art.height)
     art = art.resize((max(1, round(art.width * s)), max(1, round(art.height * s))), Image.LANCZOS)
     canvas = Image.new("RGB", size, (0, 0, 0))
@@ -666,7 +678,8 @@ def public_component(p: dict, c: dict) -> dict:
         if fig and fig.get("svg"):           # inline the figure so the page works from file:// too
             markup = (p["_dir"] / fig["svg"]).read_text(encoding="utf-8")
             markup = re.sub(r"<\?xml[^>]*>\s*", "", markup)
-            pg["figure"] = dict(fig, markup=markup)
+            src = (p["_dir"] / fig["svg"]).relative_to(ROOT).as_posix()
+            pg["figure"] = dict(fig, markup=markup, href=src)
         if pg.get("repo_path") and p.get("private_repo"):
             pg["repo_url"] = f"{p['private_repo']}/tree/main/{pg['repo_path']}"
             pg["downloads"] = [dict(d, url=f"{p['private_repo']}/raw/main/{pg['repo_path']}/{d['path']}")
@@ -731,8 +744,9 @@ def main() -> int:
     for i, p in enumerate(projs, 1):
         bar(i - 1, n, p["id"])
         d = p["_dir"]
-        normalize(d / "source.png", HERO).save(d / "logo.webp", "WEBP", quality=90, method=6)
-        normalize(d / "source.png", THUMB).save(d / "thumb.webp", "WEBP", quality=86, method=6)
+        m = float(p.get("logo_margin", MARGIN))     # optional per project: wide wordmarks need more room
+        normalize(d / "source.png", HERO, m).save(d / "logo.webp", "WEBP", quality=90, method=6)
+        normalize(d / "source.png", THUMB, m).save(d / "thumb.webp", "WEBP", quality=86, method=6)
     bar(n, n, "done")
 
     REGISTRY.parent.mkdir(parents=True, exist_ok=True)
