@@ -20,6 +20,10 @@ Each project lives in projects/<id>/ :
                                sections [{heading, text, items[{label, detail}]}], outputs [{label, detail}],
                                repo_path (folder inside the private repo), timeline [], open [],
                                downloads [{label, path, detail}] (paths inside repo_path; links to the private repo)
+                   atlas      optional image atlas: {intro, plates[]}; each plate {file (atlas/<name>.webp|png|jpg in
+                              projects/<id>/), kind (healthy|unhealthy|mixed|method|pattern), dim (1d|2d|3d|pop), title, seen,
+                              catches[], ref (a literature key), figure, license}. Only open-licence figures from
+                              published work: license must be in ATLAS_LICENSES; anything marked internal is refused.
     logo.webp      1600x1000 normalized hero                     <- generated
     thumb.webp      480x300  normalized gallery card             <- generated
 
@@ -279,7 +283,65 @@ def validate(p: dict) -> tuple[list[str], list[str]]:
     for i, o in enumerate(p.get("open", []), 1):
         if o.get("kind") not in OPEN_KINDS:
             errs.append(f"{pid}: open {i} kind must be one of {sorted(OPEN_KINDS)}")
+    e, w = validate_atlas(p)
+    return errs + e, warns + w
+
+
+ATLAS_KINDS = {"healthy", "unhealthy", "mixed", "method", "pattern"}
+ATLAS_DIMS = {"1d", "2d", "3d", "pop"}
+ATLAS_LICENSES = {"CC BY 4.0", "CC BY 3.0", "CC0"}
+ATLAS_EXT = {".webp", ".png", ".jpg", ".jpeg"}
+ATLAS_PLATE_KEYS = ("file", "kind", "dim", "title", "seen", "ref", "figure", "license")
+
+
+def validate_atlas(p: dict) -> tuple[list[str], list[str]]:
+    """Image atlas: published, open-licence figures only, each credited to a literature entry."""
+    pid, errs, warns = p.get("id", "?"), [], []
+    at = p.get("atlas")
+    if at is None:
+        return errs, warns
+    plates = at.get("plates", [])
+    if not plates:
+        errs.append(f"{pid}: atlas has no plates")
+    lit = {r.get("key"): r for r in p.get("literature", []) if r.get("key")}
+    files = set()
+    for i, pl in enumerate(plates, 1):
+        for k in ATLAS_PLATE_KEYS:
+            if not str(pl.get(k, "")).strip():
+                errs.append(f"{pid}: atlas plate {i} missing '{k}'")
+        f = str(pl.get("file", ""))
+        fp = (p["_dir"] / f)
+        if f and (not fp.is_file() or fp.suffix.lower() not in ATLAS_EXT or not f.startswith("atlas/")):
+            errs.append(f"{pid}: atlas plate {i} file '{f}' must be an image under projects/{pid}/atlas/")
+        if f in files:
+            errs.append(f"{pid}: atlas plate {i} repeats file '{f}'")
+        files.add(f)
+        if pl.get("kind") not in ATLAS_KINDS:
+            errs.append(f"{pid}: atlas plate {i} kind must be one of {sorted(ATLAS_KINDS)}")
+        if pl.get("dim") not in ATLAS_DIMS:
+            errs.append(f"{pid}: atlas plate {i} dim must be one of {sorted(ATLAS_DIMS)}")
+        if pl.get("license") not in ATLAS_LICENSES:
+            errs.append(f"{pid}: atlas plate {i} license '{pl.get('license')}' is not an open licence {sorted(ATLAS_LICENSES)}")
+        if re.search(r"internal", " ".join(str(pl.get(k, "")) for k in ("file", "title", "seen", "figure")), re.I):
+            errs.append(f"{pid}: atlas plate {i} looks internal -- only published figures belong in the atlas")
+        if pl.get("ref") not in lit:
+            errs.append(f"{pid}: atlas plate {i} ref '{pl.get('ref')}' has no literature entry with that key")
+        elif not str(lit[pl["ref"]].get("url", "")).startswith("https://"):
+            errs.append(f"{pid}: atlas plate {i} source has no https url")
+        if not isinstance(pl.get("catches", []), list):
+            errs.append(f"{pid}: atlas plate {i} catches must be a list")
+    on_disk = {f"atlas/{q.name}" for q in (p["_dir"] / "atlas").glob("*")} if (p["_dir"] / "atlas").is_dir() else set()
+    for extra in sorted(on_disk - files):
+        warns.append(f"{pid}: atlas file {extra} is not used by any plate (it would still be published)")
     return errs, warns
+
+
+def atlas_text(p: dict) -> str:
+    at = p.get("atlas") or {}
+    parts = [at.get("intro", "")]
+    for pl in at.get("plates", []):
+        parts += [pl.get("title", ""), pl.get("seen", ""), pl.get("figure", ""), " ".join(pl.get("catches", []))]
+    return " ".join(parts)
 
 
 SVG_BAD = re.compile(r"<script|\son\w+\s*=|javascript:|<foreignObject|xlink:href\s*=\s*[\"']https?:", re.I)
@@ -367,6 +429,7 @@ def project_text(p: dict) -> str:
         + [t.get("label", "") for t in p.get("timeline", [])]
         + [f"{r.get('title', '')} {r.get('venue', '')} {r.get('why', '')}" for r in p.get("literature", [])]
         + [page_text(p, c) for c in p.get("components", []) if c.get("page")]
+        + [atlas_text(p)]
     )
 
 

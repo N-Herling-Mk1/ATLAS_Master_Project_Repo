@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="assets/css/deck.css?v=c3d819dc5e">
+<link rel="stylesheet" href="assets/css/deck.css?v=b9e1ec6ce3">
 </head>
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
@@ -122,6 +122,13 @@
       <ol class="results" id="p-results"></ol>
     </div>
 
+    <div id="p-atlas-wrap" hidden>
+      <h3 class="q-head" id="sec-atlas"><span>PLANE ATLAS</span><span class="rule"></span><span class="count" id="atlas-count"></span></h3>
+      <p class="atlas-intro" id="atlas-intro"></p>
+      <div class="atlas-filters" id="atlas-filters" role="toolbar" aria-label="Filter plates"></div>
+      <ol class="atlas-grid" id="p-atlas"></ol>
+    </div>
+
     <div id="p-links-wrap" hidden>
       <h3 class="q-head" id="sec-links"><span>LINKED PROJECTS</span><span class="rule"></span></h3>
       <div class="xlinks" id="p-links"></div>
@@ -193,9 +200,23 @@
 </button>
 
 <noscript><p class="noscript">This page needs JavaScript to load the project deck.</p></noscript>
+<div class="atlas-lb" id="atlas-lb" hidden role="dialog" aria-modal="true" aria-label="Atlas plate">
+  <div class="lb-frame">
+    <button class="lb-x" id="lb-x" type="button" aria-label="Close">CLOSE ✕</button>
+    <img id="lb-img" alt="">
+    <div class="lb-meta">
+      <div class="lb-tags" id="lb-tags"></div>
+      <h4 id="lb-title"></h4>
+      <p id="lb-seen"></p>
+      <ul class="lb-catch" id="lb-catch"></ul>
+      <p class="lb-src" id="lb-src"></p>
+      <div class="lb-nav"><button type="button" id="lb-prev">◀ PREV</button><span id="lb-pos"></span><button type="button" id="lb-next">NEXT ▶</button></div>
+    </div>
+  </div>
+</div>
 <script src="assets/vendor/katex/katex.min.js"></script>
 <script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
-<script src="assets/js/registry.js?v=4e1117f40c"></script>
-<script src="assets/js/deck.js?v=41b6f051fa"></script>
+<script src="assets/js/registry.js?v=de6fafcd5b"></script>
+<script src="assets/js/deck.js?v=61bb2cbbab"></script>
 </body>
 </html>

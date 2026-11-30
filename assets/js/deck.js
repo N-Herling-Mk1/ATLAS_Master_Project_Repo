@@ -123,6 +123,7 @@
 
     renderProgram(p.components || []);
     renderResults(p.results || []);
+    renderAtlas(p);
     renderLinks(p.links || []);
     renderOpen(p.open || []);
     renderTodo(p);
@@ -535,6 +536,86 @@
     }));
   }
 
+  // ---- plane atlas: published, open-licence figures sorted by what they show ----
+  const ATLAS_KIND = { pattern: "ATLAS LLP", healthy: "HEALTHY", unhealthy: "UNHEALTHY", mixed: "CONTRAST", method: "METHOD" };
+  const ATLAS_DIM = { "1d": "1D", "2d": "2D", "3d": "3D", pop: "POPULATION" };
+  let atlasShown = [], atlasAt = -1, atlasFilter = "all";
+
+  function atlasSource(p, pl) {
+    const r = (p.literature || []).find((x) => x.key === pl.ref) || {};
+    return { r, text: `${r.authors || ""} (${r.year || ""}), ${r.venue || ""}, ${pl.figure}. ${pl.license}.` };
+  }
+
+  function renderAtlas(p) {
+    const at = p.atlas, wrap = $("p-atlas-wrap");
+    wrap.hidden = !(at && (at.plates || []).length);
+    if (wrap.hidden) return;
+    const plates = at.plates;
+    $("atlas-intro").textContent = at.intro || "";
+    $("atlas-count").textContent = `${plates.length} PLATES`;
+    const chips = [["all", "ALL"], ...Object.entries(ATLAS_KIND), ...Object.entries(ATLAS_DIM)]
+      .filter(([k]) => k === "all" || plates.some((pl) => pl.kind === k || pl.dim === k));
+    if (!chips.some(([k]) => k === atlasFilter)) atlasFilter = "all";
+    $("atlas-filters").replaceChildren(...chips.map(([k, label]) => {
+      const b = el("button", "atlas-chip" + (k === atlasFilter ? " on" : ""), label);
+      b.type = "button";
+      const n = k === "all" ? plates.length : plates.filter((pl) => pl.kind === k || pl.dim === k).length;
+      b.append(el("span", "chip-n", String(n)));
+      b.onclick = () => { atlasFilter = k; renderAtlas(p); };
+      return b;
+    }));
+    atlasShown = plates.filter((pl) => atlasFilter === "all" || pl.kind === atlasFilter || pl.dim === atlasFilter);
+    $("p-atlas").replaceChildren(...atlasShown.map((pl, j) => {
+      const li = el("li", `plate k-${pl.kind}`);
+      const b = el("button", "plate-btn");
+      b.type = "button";
+      b.title = `Open: ${pl.title}`;
+      const img = el("img");
+      img.src = `projects/${p.id}/${pl.file}`; img.alt = pl.title; img.loading = "lazy";
+      const tags = el("div", "plate-tags");
+      tags.append(el("span", `tag k-${pl.kind}`, ATLAS_KIND[pl.kind]), el("span", "tag dim", ATLAS_DIM[pl.dim]));
+      b.append(el("div", "plate-img", null), tags, el("p", "plate-t", pl.title), el("p", "plate-src", `${atlasSource(p, pl).r.authors || ""} · ${pl.figure}`));
+      b.firstChild.append(img);
+      b.onclick = () => openPlate(j);
+      li.append(b);
+      return li;
+    }));
+  }
+
+  function openPlate(j) {
+    const p = P[cur];
+    if (!atlasShown.length) return;
+    atlasAt = (j + atlasShown.length) % atlasShown.length;
+    const pl = atlasShown[atlasAt], src = atlasSource(p, pl);
+    $("lb-img").src = `projects/${p.id}/${pl.file}`; $("lb-img").alt = pl.title;
+    const tags = $("lb-tags");
+    tags.replaceChildren(el("span", `tag k-${pl.kind}`, ATLAS_KIND[pl.kind]), el("span", "tag dim", ATLAS_DIM[pl.dim]));
+    $("lb-title").textContent = pl.title;
+    $("lb-seen").textContent = pl.seen;
+    $("lb-catch").replaceChildren(...(pl.catches || []).map((c) => el("li", null, c)));
+    const s = $("lb-src"); s.replaceChildren(el("span", null, "SOURCE  "));
+    const a = el("a", null, src.r.title || pl.ref); a.href = src.r.url || "#"; a.target = "_blank"; a.rel = "noopener";
+    s.append(a, document.createTextNode(" — " + src.text));
+    $("lb-pos").textContent = `${atlasAt + 1} / ${atlasShown.length}`;
+    $("atlas-lb").hidden = false;
+    document.body.classList.add("lb-open");
+    $("lb-x").focus({ preventScroll: true });
+  }
+  function closePlate() { $("atlas-lb").hidden = true; document.body.classList.remove("lb-open"); atlasAt = -1; }
+  $("lb-x").onclick = closePlate;
+  $("lb-prev").onclick = () => openPlate(atlasAt - 1);
+  $("lb-next").onclick = () => openPlate(atlasAt + 1);
+  $("atlas-lb").addEventListener("click", (e) => { if (e.target.id === "atlas-lb") closePlate(); });
+  // capture phase: while a plate is open, arrows page plates and never change project
+  addEventListener("keydown", (e) => {
+    if ($("atlas-lb").hidden) return;
+    if (e.key === "Escape") closePlate();
+    else if (e.key === "ArrowRight") openPlate(atlasAt + 1);
+    else if (e.key === "ArrowLeft") openPlate(atlasAt - 1);
+    else return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+
   function renderLinks(links) {
     $("p-links-wrap").hidden = !links.length;
     $("p-links").replaceChildren(...links.map((l) => {
@@ -754,6 +835,7 @@
       (p.components || []).length && { id: "sec-program", label: "PROGRAM", n: p.components.length,
         sub: p.components.map((c, j) => ({ id: `prog-${j}`, label: (c.codename || c.name).toUpperCase(), slug: c.slug })) },
       (p.results || []).length && { id: "sec-results", label: "CURRENT RESULTS", n: p.results.length },
+      p.atlas && (p.atlas.plates || []).length && { id: "sec-atlas", label: "PLANE ATLAS", n: p.atlas.plates.length },
       (p.links || []).length && { id: "sec-links", label: "LINKED PROJECTS", n: p.links.length },
       { id: "sec-questions", label: "QUESTIONS", n: p.questions.length },
       (p.open || []).length && { id: "p-open-wrap", label: "OPEN ITEMS", n: p.open.length },
