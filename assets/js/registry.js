@@ -9052,7 +9052,7 @@ window.DECK_GLOSSARY = {
  ]
 };
 window.DECK_TODO = {
- "revised": "2026-11-24",
+ "revised": "2026-11-30",
  "flags": [
   {
    "key": "repo",
@@ -9083,6 +9083,11 @@ window.DECK_TODO = {
    "key": "glossary",
    "label": "GLOSSARY",
    "color": "#39ff8f"
+  },
+  {
+   "key": "priority",
+   "label": "PRIORITY",
+   "color": "#f2f2f2"
   }
  ],
  "items": [
@@ -9327,6 +9332,285 @@ window.DECK_TODO = {
     "analysis"
    ],
    "text": "Optional: posterior sampler over partitions (Metropolis–Hastings with parallel tempering) on the closure-blind target"
+  },
+  {
+   "id": "T019",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "dncn-qn",
+    "forge"
+   ],
+   "flags": [
+    "analysis",
+    "run-local",
+    "priority"
+   ],
+   "after": [
+    "T022"
+   ],
+   "text": "New queen variant (working name INFERNO): add FORGE's posterior spread of the closure estimate to the queen's noise scale, as a flag on the existing queen loss",
+   "detail": "The hinge is unchanged; the denominator becomes $\\sqrt{\\sigma_{\\text{stat}}^2 + \\operatorname{sg}[\\sigma_{\\text{post}}^2]}$. $\\sigma_{\\text{post}}$ is recomputed once per epoch from a running curvature estimate and held out of the gradient (sg), so the network cannot lower its loss by inflating its own uncertainty; log it per epoch and flag upward drift. Ablation on the endcap at a fixed closure weight, with and without the term, three seeds. Prediction: non-closure the same or slightly worse, seed-to-seed spread tighter; if the spread does not tighten, the variant buys nothing. Barrel is expected to get worse, since the hinge is already rarely active there."
+  },
+  {
+   "id": "T020",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "dncn-qn",
+    "forge"
+   ],
+   "flags": [
+    "write-up",
+    "priority"
+   ],
+   "text": "Settle the variant's name: INFERNO is already a published HEP-ML method (de Castro & Dorigo, 2018, inference-aware neural optimisation)",
+   "detail": "Either keep the name and cite it explicitly, or rename the queen variant (for example EMBER or KILN) and keep INFERNO for the closure-as-nuisance significance objective (T027), where the homage is accurate."
+  },
+  {
+   "id": "T021",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "forge",
+    "dncn-qn",
+    "truss"
+   ],
+   "flags": [
+    "analysis",
+    "write-up",
+    "priority"
+   ],
+   "text": "FORGE as feedback to the training loss: write down which forms are safe and which are not",
+   "detail": "Never penalise epistemic variance directly: on a Bernoulli head it scales as $(p(1-p))^2\\,\\phi^\\top\\Sigma\\,\\phi$, so the cheapest way to shrink it is saturation (overconfidence), and last-layer Laplace already overstates the variance in the low-score quadrants against HMC. Safe forms: a detached noise scale inside the closure hinge (T019), and the Laplace evidence $\\log Z$ for hyperparameters and architecture (T028). INFERNO (de Castro & Dorigo) is the HEP precedent for an uncertainty-aware loss and is cited either way."
+  },
+  {
+   "id": "T022",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "forge",
+    "truss",
+    "abcd-plane-health"
+   ],
+   "flags": [
+    "analysis",
+    "run-local",
+    "write-up"
+   ],
+   "after": [
+    "T025"
+   ],
+   "text": "Pre-register and run: does FORGE's posterior spread of non-closure, from one training, predict the seed-to-seed spread?",
+   "detail": "Export a FORGE bundle per checkpoint of the closure noise-floor run (rerun its seeds with export if the checkpoints were not kept). Fix the endpoints in advance: the rank correlation across cells and configurations, and the ratio $\\sigma_{\\text{post}}/\\mathrm{sd}_{\\text{seed}}$; set the pass bar from the noise-floor run's model-attributable share (LATHE's label-reliability rule). Expected: the ratio well below one, since last-layer Laplace sees only the final layer while seed spread lives in the whole network; decide beforehand whether the claim is about the ratio or the ranking. Gates T019, T023 and T026."
+  },
+  {
+   "id": "T023",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "forge"
+   ],
+   "flags": [
+    "analysis",
+    "priority"
+   ],
+   "after": [
+    "T022",
+    "T014"
+   ],
+   "text": "FORGE feedback to GAMBIT: route each FORGE reading by whether it is closure-blind",
+   "detail": "Closure-blind: EAR, reducibility, per-feature allocation and the Laplace evidence, computed on vanilla BCE networks only; these may enter the closure-blind arm as an ordering or prior, never a gate, the same status as the SIG/BG scores. Closure-aware: the posterior spread of non-closure, the quadrant migration matrix, and any reading taken on DisCo or queen networks; these go only in a separate feedback arm, computed on the selection half and scored against the closure-blind and random-partition arms on the certification half. If T022 passes, the posterior spread can also stand in for extra seeds in the move gate's noise floor, calibrated once per region against the seed spread."
+  },
+  {
+   "id": "T024",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "abcd-plane-health",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "after": [
+    "T025"
+   ],
+   "text": "FORGE readings as a health check beside the ABCD plane statistics",
+   "detail": "From the last-layer posterior, per fold: the posterior spread of non-closure (rescore and recount per draw; combined pull $\\mathrm{nc}/\\sqrt{\\sigma_{\\text{stat}}^2+\\sigma_{\\text{post}}^2}$), a quadrant migration matrix (the share of events whose quadrant is set by parameter uncertainty), per-quadrant EAR and the per-quadrant HMC check. Evaluated over the same random and bounded cut ranges as the pull mean-shift check, not only the median cut; reported per fold, never pooled; health only, computed on certification events."
+  },
+  {
+   "id": "T025",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "forge",
+    "dncn-qn"
+   ],
+   "flags": [
+    "analysis",
+    "run-local"
+   ],
+   "text": "Check that FORGE's posterior is centred on the deployed model: closure of the refit last layer against the trained DisCo / queen head",
+   "detail": "The refit goes to the BCE mode, and the decorrelation and closure penalties are left out of the curvature (decided on toy data only). If closure moves after the refit, every FORGE reading describes a different model. In the same pass, run joint two-network draws with the sandwich (Godambe) estimator on out-of-fold features, since independent draws understate the coupled spread."
+  },
+  {
+   "id": "T026",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "truss",
+    "dncn-qn"
+   ],
+   "flags": [
+    "analysis",
+    "run-local"
+   ],
+   "after": [
+    "T022"
+   ],
+   "text": "Optional: a reinforcement-learning (PPO) controller for the decorrelation and closure weights during training, against population-based training as the baseline",
+   "detail": "Not for the network weights: they have exact gradients, and a policy gradient is a noisier estimate of the same thing. Not for partitions or topology: at tens to hundreds of trainings, Bayesian optimisation or successive halving is the right tool. Only the in-training weight schedule is a real sequential decision problem. Splits are event-level hash splits plus held-out seeds (the closure-blind rule), and the TRUSS lockbox stays sealed. Pre-registered kill test: beat population-based training on held-out closure by a stated margin, or close it."
+  },
+  {
+   "id": "T027",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "dncn-qn"
+   ],
+   "flags": [
+    "analysis",
+    "write-up"
+   ],
+   "text": "Expected significance at the analysis cut, with the ABCD closure systematic as a nuisance parameter",
+   "detail": "The number that decides whether a loss of discrimination is worth paying for closure; nothing in the toolchain computes it yet. It is also the natural home for an inference-aware training objective in the sense of de Castro & Dorigo (2018)."
+  },
+  {
+   "id": "T028",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "truss",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "text": "Record two FORGE quantities in the TRUSS score vector: effective parameters per width $\\gamma/d$ and the Laplace evidence $\\log Z$",
+   "detail": "$\\gamma = \\sum_i \\lambda_i/(\\lambda_i+\\tau)$ over the curvature spectrum; $\\gamma \\approx d$ marks a layer whose capacity is used up, a candidate pinch point. The evidence penalises complexity, so architectures that win by default lose points automatically (marginal-likelihood model selection, Immer et al. 2021). Recorded only; neither changes training, and both describe the classifier, not factorisation."
+  },
+  {
+   "id": "T029",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "truss",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "after": [
+    "T028"
+   ],
+   "text": "Per-layer (Kronecker-factored) Laplace, so $\\gamma/d$ can be read at every layer instead of only the last"
+  },
+  {
+   "id": "T030",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "lathe",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "text": "Descriptive only: colour the LATHE latent maps by FORGE's per-latent allocation (which latent directions carry data curvature and which are held by the prior)",
+   "detail": "FORGE's per-feature rows on these networks are the same latent units LATHE maps. The predictive line stays closed: a curvature-spectrum fingerprint is still a fingerprint, needs its own pre-registration on new held-out data, and does not spend the lockbox."
+  },
+  {
+   "id": "T031",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "forge",
+    "dncn-qn",
+    "truss"
+   ],
+   "flags": [
+    "literature"
+   ],
+   "text": "Add de Castro & Dorigo (2018), INFERNO, and Immer et al. (2021), marginal-likelihood model selection for deep learning, to the FORGE, queen and TRUSS literature lists"
+  },
+  {
+   "id": "T032",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "forge",
+    "stave"
+   ],
+   "flags": [
+    "analysis",
+    "run-local",
+    "priority"
+   ],
+   "text": "Use FORGE to decide whether the barrel pipeline result is a trade or a confound, on the existing runs (no retraining)",
+   "detail": "Rebuild the last-layer features per fold from the saved checkpoints (the torch-free route). Discrimination loss: if NN2's reducibility rises after the partition, the loss is epistemic (data-starved; more signal simulation or endcap pretraining would recover it); if its EAR falls, the remaining features cannot separate and the trade is real. Stitching: compare the between-fold spread of scores with the within-fold posterior spread; if the between-fold spread dominates, the fold disagreement is training instability, not parameter uncertainty."
+  },
+  {
+   "id": "T033",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "after": [
+    "T025"
+   ],
+   "text": "Named-feature attribution: append the rank-scaled inputs to the last-layer features so FORGE's per-feature allocation has named rows",
+   "detail": "Today the allocation is over latent units, not physics inputs. Mapping to moves: high epistemic allocation on a feature marks a release candidate, low allocation with low marginal value a drop candidate; trained vanilla, it is closure-blind. The appended rows see only linear use of a feature, so a feature the trunk uses nonlinearly can read as dead: validate against the Stage 1 permutation nulls before trusting it."
+  },
+  {
+   "id": "T034",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "forge"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "text": "Laplace evidence of a logistic-regression surrogate per block as a cheap, closure-blind target for the partition sampler",
+   "detail": "Exact-enough Laplace evidence takes seconds per partition, and $p(S \\mid D) \\propto Z(S_1)\\,Z(S_2)\\,p(S)$ is a real posterior over partitions. The surrogate nominates candidates for the closure-blind arm; it does not rank the final ones."
+  },
+  {
+   "id": "T035",
+   "status": "open",
+   "added": "2026-11-30",
+   "projects": [
+    "gambit",
+    "forge",
+    "truss"
+   ],
+   "flags": [
+    "analysis"
+   ],
+   "after": [
+    "T029"
+   ],
+   "text": "First-layer Laplace evidence to correct the selection stage's net-size confound",
+   "detail": "Last-layer evidence is blind to input count (the last layer has the same width whatever the partition); the Occam factor for adding an input lives in the first-layer weights."
   }
  ]
 };
